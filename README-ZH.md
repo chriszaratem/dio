@@ -526,9 +526,27 @@ response = await dio.post("/info", data: formData);
 
 > 请求转换器  `Transformer.transformRequest(...)`   只会被用于 'PUT'、 'POST'、 'PATCH'方法，因为只有这些方法才可以携带请求体(request body)。但是响应转换器 `Transformer.transformResponse()` 会被用于所有请求方法的返回数据。
 
-### Flutter专用转换器
+### Flutter中设置
 
-如果你在开发Flutter应用，强烈建议使用 [FlutterTransformer](https://github.com/flutterchina/dio_flutter_transformer)来替换默认转换器，[FlutterTransformer](https://github.com/flutterchina/dio_flutter_transformer) 会将json的解码通过compute方法在后台进行，这样可以避免在解析复杂json时导致的UI卡顿。
+如果你在开发Flutter应用，强烈建议json的解码通过compute方法在后台进行，这样可以避免在解析复杂json时导致的UI卡顿。
+
+```dart
+// 必须是顶层函数
+_parseAndDecode(String response) {
+  return jsonDecode(response);
+}
+
+parseJson(String text) {
+  return compute(_parseAndDecode, text);
+}
+
+void main() {
+  ...
+  // 自定义 jsonDecodeCallback   
+  (dio.transformer as DefaultTransformer).jsonDecodeCallback = parseJson;
+  runApp(MyApp());
+}
+```
 
 ### 其它示例
 
