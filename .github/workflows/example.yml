@@ -50,7 +50,7 @@ jobs:
         with:
           sdk: stable
       - run: pub get
-      - run: dart test
+      - run: dart test --chain-stack-traces
       - name: Upload test report
         uses: actions/upload-artifact@v2
         if: always()
